@@ -24,6 +24,8 @@ export type ModelEntry = {
   surface: Surface;
   label: string;
   roles: Partial<Record<MediaRole, number>>;
+  /** Which input role the asset picker opens on first. */
+  defaultRole?: MediaRole;
   settings: Record<string, SettingField>;
   /** Submit paths when the shared mapper is enough. Soul, Kling 3, and Seedance keep custom maps. */
   paths?: PlatformPaths;

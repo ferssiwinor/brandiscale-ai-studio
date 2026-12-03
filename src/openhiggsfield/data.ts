@@ -176,6 +176,7 @@ export function rolesOf(model: ModelEntry): MediaRole[] {
 }
 
 export function defaultRole(model: ModelEntry): MediaRole {
+  if (model.defaultRole && model.roles[model.defaultRole]) return model.defaultRole;
   if (model.surface === "image" && model.roles.reference) return "reference";
   if (model.roles.start) return "start";
   return rolesOf(model)[0] ?? "reference";

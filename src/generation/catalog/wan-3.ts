@@ -1,3 +1,20 @@
 import { t2v, videoModel } from "./defaults";
 
-export const wan3 = videoModel("wan-3", "Wan 3.0", { start: 1 }, t2v("alibaba/wan-3.0/text-to-video"));
+const base = videoModel(
+  "wan-3",
+  "Wan 3.0",
+  { start: 1, reference: 10 },
+  {
+    ...t2v("alibaba/wan-3.0/text-to-video"),
+    reference: "alibaba/wan-3.0/reference-to-video",
+  },
+);
+
+export const wan3 = {
+  ...base,
+  defaultRole: "reference" as const,
+  settings: {
+    ...base.settings,
+    duration: { type: "range" as const, min: 2, max: 30, default: 5 },
+  },
+};
