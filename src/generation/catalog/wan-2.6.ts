@@ -13,6 +13,7 @@ const base = videoModel(
 
 export const wan26 = {
   ...base,
+  defaultRole: "reference" as const,
   settings: {
     ...base.settings,
     duration: {
