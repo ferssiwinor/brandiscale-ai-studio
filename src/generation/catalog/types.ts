@@ -17,6 +17,7 @@ export type PlatformPaths = {
   image?: string;
   firstLast?: string;
   reference?: string;
+  referenceMaxDuration?: number;
 };
 
 export type ModelEntry = {
