@@ -3,7 +3,7 @@ import { t2v, videoModel } from "./defaults";
 const base = videoModel(
   "wan-3",
   "Wan 3.0",
-  { start: 1, reference: 10 },
+  { start: 1, reference: 10, video: 1 },
   {
     ...t2v("alibaba/wan-3.0/text-to-video"),
     reference: "alibaba/wan-3.0/reference-to-video",
