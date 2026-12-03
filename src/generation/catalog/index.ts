@@ -17,7 +17,7 @@ import {
   kling3Turbo,
 } from "./kling-3";
 import { klingO1 } from "./kling-o1";
-import { klingO3 } from "./kling-o3";
+import { klingO3, klingO3Reference } from "./kling-o3";
 import { ltx25Fast } from "./ltx-2.5-fast";
 import { ltx25Pro } from "./ltx-2.5-pro";
 import { minimaxH3 } from "./minimax-h3";
@@ -69,6 +69,7 @@ export const MODELS: readonly ModelEntry[] = [
   kling26,
   kling25,
   klingO3,
+  klingO3Reference,
   klingO1,
   ltx25Fast,
   ltx25Pro,
