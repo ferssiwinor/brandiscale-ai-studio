@@ -7,5 +7,6 @@ export const wan27 = videoModel(
   {
     ...t2v("wan/v2.7/text-to-video"),
     reference: "wan/v2.7/reference-to-video",
+    referenceMaxDuration: 10,
   },
 );
