@@ -13,8 +13,6 @@ const MAP: Record<string, Mapper> = {
   "kling-3-4k": (plane) => mapKling3(plane, "kling-video/v3.0/4k"),
   "kling-3-motion-std": (plane) => mapKlingMotion(plane, "kling-video/v3/motion-control/std"),
   "kling-3-motion-pro": (plane) => mapKlingMotion(plane, "kling-video/v3/motion-control/pro"),
-  "kling-o3-reference": mapKlingO3Reference,
-  "grok-imagine-video-1.5": mapGrokImagineVideo15,
   "seedance-2": (plane) => mapSeedance(plane, "bytedance/seedance-2.0"),
   "seedance-2-fast": (plane) => mapSeedance(plane, "bytedance/seedance-2.0/fast"),
   "seedance-2-mini": (plane) => mapSeedance(plane, "bytedance/seedance-2.0/mini"),
@@ -81,41 +79,6 @@ function mapKling3(plane: GenerationPlane, prefix: string): Mapped {
   return { path: `${prefix}/text-to-video`, body };
 }
 
-function mapKlingO3Reference(plane: GenerationPlane): Mapped {
-  const refs = urls(plane, "reference");
-  return {
-    path: "kling-video/o3/image-reference",
-    body: {
-      prompt: plane.prompt.text,
-      mode: plane.settings.mode,
-      sound: plane.settings.sound,
-      duration: plane.settings.duration,
-      shot_type: plane.settings.shotType,
-      multi_shots: plane.settings.multiShots,
-      aspect_ratio: plane.settings.aspectRatio,
-      ...(refs.length ? { image_urls: refs } : {}),
-    },
-  };
-}
-
-function mapGrokImagineVideo15(plane: GenerationPlane): Mapped {
-  const start = urls(plane, "start")[0];
-  const refs = urls(plane, "reference");
-  const audio = urls(plane, "audio")[0];
-  return {
-    path: "xai/grok-imagine-video/v1.5/reference-to-video",
-    body: {
-      prompt: plane.prompt.text,
-      duration: plane.settings.duration,
-      resolution: plane.settings.resolution,
-      aspect_ratio: plane.settings.aspectRatio,
-      ...(start ? { image_url: start } : {}),
-      ...(refs.length ? { image_urls: refs } : {}),
-      ...(audio ? { audio_url: audio } : {}),
-    },
-  };
-}
-
 function mapKlingMotion(plane: GenerationPlane, path: string): Mapped {
   const start = urls(plane, "start")[0];
   const video = urls(plane, "video")[0];
@@ -136,23 +99,6 @@ function mapByPaths(plane: GenerationPlane, spec: PlatformPaths): Mapped {
   const end = urls(plane, "end")[0];
   const refs = urls(plane, "reference");
   const videos = urls(plane, "video");
-  const audios = urls(plane, "audio");
-
-  if (spec.reference && start && (refs.length || videos.length || audios.length)) {
-    throw new Error("This model cannot combine a start frame with reference media. Remove one input type and try again.");
-  }
-  if (end && !start) {
-    throw new Error("An ending frame requires a starting frame. Add a starting frame or remove the ending frame.");
-  }
-  if (
-    (refs.length > 0 || videos.length > 0 || audios.length > 0) &&
-    spec.referenceMaxDuration !== undefined &&
-    typeof plane.settings.duration === "number" &&
-    plane.settings.duration > spec.referenceMaxDuration
-  ) {
-    throw new Error(`Reference generation for this model supports up to ${spec.referenceMaxDuration} seconds. Reduce the duration and try again.`);
-  }
-
   const body: Record<string, unknown> = {
     prompt: plane.prompt.text,
     ...(plane.settings.aspectRatio ? { aspect_ratio: plane.settings.aspectRatio } : {}),
@@ -175,14 +121,13 @@ function mapByPaths(plane: GenerationPlane, spec: PlatformPaths): Mapped {
       body: { ...body, image_url: start, ...(end ? { last_image_url: end } : {}) },
     };
   }
-  if (spec.reference && (refs.length || videos.length || audios.length)) {
+  if (spec.reference && (refs.length || videos.length)) {
     return {
       path: spec.reference,
       body: {
         ...body,
         ...(refs.length ? { image_urls: refs } : {}),
         ...(videos.length ? { video_urls: videos } : {}),
-        ...(audios.length ? { audio_urls: audios } : {}),
       },
     };
   }
