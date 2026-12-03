@@ -145,7 +145,7 @@ function mapByPaths(plane: GenerationPlane, spec: PlatformPaths): Mapped {
     throw new Error("An ending frame requires a starting frame. Add a starting frame or remove the ending frame.");
   }
   if (
-    refs.length > 0 &&
+    (refs.length > 0 || videos.length > 0 || audios.length > 0) &&
     spec.referenceMaxDuration !== undefined &&
     typeof plane.settings.duration === "number" &&
     plane.settings.duration > spec.referenceMaxDuration
