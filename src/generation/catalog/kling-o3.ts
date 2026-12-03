@@ -18,7 +18,7 @@ export const klingO3Reference: ModelEntry = {
     aspectRatio: { type: "enum", values: ["16:9", "9:16", "1:1"], default: "16:9" },
     duration: { type: "range", min: 3, max: 15, default: 5 },
     mode: { type: "enum", values: ["std", "pro", "4k"], default: "std" },
-    sound: { type: "enum", values: ["on", "off"], default: "off" },
+    sound: { type: "enum", values: ["on", "off"], default: "on" },
     shotType: { type: "enum", values: ["customize", "intelligent"], default: "customize" },
     multiShots: { type: "boolean", default: false },
   },
