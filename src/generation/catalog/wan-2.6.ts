@@ -1,6 +1,14 @@
 import { t2v, videoModel } from "./defaults";
 
-const base = videoModel("wan-2.6", "Wan 2.6", { start: 1 }, t2v("wan/v2.6/text-to-video"));
+const base = videoModel(
+  "wan-2.6",
+  "Wan 2.6",
+  { reference: 1 },
+  {
+    ...t2v("wan/v2.6/text-to-video"),
+    reference: "wan/v2.6/reference-to-video",
+  },
+);
 
 export const wan26 = {
   ...base,
