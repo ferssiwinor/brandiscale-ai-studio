@@ -1,19 +1,9 @@
 import { t2v, videoModel } from "./defaults";
 
-const base = videoModel(
-  "wan-2.6",
-  "Wan 2.6",
-  { start: 1, reference: 1 },
-  {
-    ...t2v("wan/v2.6/text-to-video"),
-    reference: "wan/v2.6/reference-to-video",
-    referenceMaxDuration: 10,
-  },
-);
+const base = videoModel("wan-2.6", "Wan 2.6", { start: 1 }, t2v("wan/v2.6/text-to-video"));
 
 export const wan26 = {
   ...base,
-  defaultRole: "reference" as const,
   settings: {
     ...base.settings,
     duration: {
